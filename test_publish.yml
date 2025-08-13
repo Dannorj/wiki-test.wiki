@@ -1,0 +1,39 @@
+name: Sync Wiki
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/wiki/**'
+
+jobs:
+  sync-wiki:
+    name: Sync /docs/wiki to GitHub Wiki
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Git
+        run: |
+          git config --global user.email "wiki-bot@example.com"
+          git config --global user.name "GitHub Wiki Bot"
+
+      - name: Clone the wiki repository
+        run: |
+          git clone https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.wiki.git wiki-repo
+          rm -rf wiki-repo/*
+          cp -r docs/wiki/* wiki-repo/
+
+      - name: Commit and push to wiki
+        run: |
+          cd wiki-repo
+          if [[ `git status --porcelain` ]]; then
+            git add .
+            git commit -m "Sync from /docs/wiki on main branch"
+            git push
+          else
+            echo "No changes to commit."
+          fi
