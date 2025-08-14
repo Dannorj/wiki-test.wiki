@@ -1,1 +1,0 @@
-Sample footer for changes test
