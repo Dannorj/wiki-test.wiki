@@ -1,7 +1,7 @@
 # Wiki Navigation
 
 <div align="left">
-  <h2><img align="left" height="25" src="https://www.svgrepo.com/show/452225/home.svg" alt="Icon" />[Table of Contents](Home#table-of-contents)</h2>
+  <h2><img align="left" height="25" src="https://www.svgrepo.com/show/452225/home.svg" alt="Icon" />[Table of Contents](Home)</h2>
 </div>
 
 <details>
